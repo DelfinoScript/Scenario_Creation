@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <!-- Root element -->
+  <xs:element name="scenario">
+    <xs:complexType>
+      <xs:sequence>
+
+        <!-- Scenario name -->
+        <xs:element name="name" type="xs:string"/>
+
+        <!-- Scenario description -->
+        <xs:element name="description" type="xs:string"/>
+
+        <!-- Environment block -->
+        <xs:element name="environment">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="name" type="xs:string"/>
+              <xs:element name="time_of_day" type="xs:string"/>
+              <xs:element name="weather" type="xs:string"/>
+
+              <xs:element name="key_areas">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="area" type="xs:string" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- Entities block -->
+        <xs:element name="entities">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="entity" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="id" type="xs:string"/>
+                    <xs:element name="type" type="xs:string"/>
+                    <xs:element name="role" type="xs:string" minOccurs="0"/>
+                    <xs:element name="location" type="xs:string"/>
+
+                    <xs:element name="capabilities">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="capability" type="xs:string" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- Objectives block -->
+        <xs:element name="objectives">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="objective" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="id" type="xs:string"/>
+                    <xs:element name="side" type="xs:string"/>
+                    <xs:element name="description" type="xs:string"/>
+
+                    <xs:element name="success_conditions">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="condition" type="xs:string" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

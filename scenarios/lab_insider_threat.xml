@@ -1,0 +1,98 @@
+<scenario>
+  <name>Secure Research Lab Insider Threat</name>
+  <description>An insider threat scenario targeting a high-security research laboratory during nighttime.</description>
+  <environment>
+    <name>Secure Research Lab</name>
+    <time_of_day>night</time_of_day>
+    <weather>unknown</weather>
+    <key_areas>
+      <area>Laboratory with Critical Experimentation</area>
+    </key_areas>
+  </environment>
+  <entities>
+    <entity>
+      <id>001</id>
+      <type>Researcher</type>
+      <role>Lead Chemist</role>
+      <location>Laboratory - Experiment Room</location>
+      <capabilities>
+        <capability>Access to chemical substances</capability>
+        <capability>Knowledge of lab security protocols</capability>
+      </capabilities>
+    </entity>
+    <entity>
+      <id>002</id>
+      <type>Security Guard</type>
+      <role>Security Patrol</role>
+      <location>Perimeter of the Lab</location>
+      <capabilities>
+        <capability>Walkie-Talkie Communication</capability>
+        <capability>Protective Equipment</capability>
+      </capabilities>
+    </entity>
+  </entities>
+  <objectives>
+    <objective>
+      <id>A001</id>
+      <side>Attacker's Side</side>
+      <description>Gain unauthorized access to secure chemical experiments</description>
+      <success_conditions>
+        <condition>Disabling security measures</condition>
+        <condition>Successfully bypassing physical and electronic security systems</condition>
+      </success_conditions>
+    </objective>
+    <objective>
+      <id>A002</id>
+      <side>Defender's Side</side>
+      <description>Prevent unauthorized access to secure areas</description>
+      <success_conditions>
+        <condition>No signs of tampering</condition>
+        <condition>Intrusion detection by sensors</condition>
+      </success_conditions>
+    </objective>
+  </objectives>
+  <bad_actor>
+    <id>B001</id>
+    <type>Disgruntled Employee</type>
+    <motivation>Revenge for perceived injustice at work</motivation>
+    <entry_method>Forced entry using lock-picking skills</entry_method>
+    <malicious_actions>
+      <action>Theft of sensitive materials</action>
+      <action>Contamination of experiments</action>
+    </malicious_actions>
+    <location>Unknown - likely within or near the laboratory premises</location>
+    <capabilities>
+      <capability>Lock-picking skills</capability>
+      <capability>Knowledge of lab layout</capability>
+    </capabilities>
+    <physical_weapons>
+      <weapon>
+        <name>Knife</name>
+        <lethality>lethal</lethality>
+      </weapon>
+    </physical_weapons>
+    <sensors>
+      <sensor>
+        <id>S001</id>
+        <type>motion_detector</type>
+        <location>Laboratory Entrance</location>
+        <active>true</active>
+        <description>Detects any unauthorized movement in the area</description>
+      </sensor>
+      <sensor>
+        <id>S002</id>
+        <type>security camera</type>
+        <location>Laboratory and Perimeter</location>
+        <active>true</active>
+        <description>Record visual and thermal images for surveillance</description>
+      </sensor>
+      <sensor>
+        <id>S003</id>
+        <type>alarm system</type>
+        <location>Main Lab Area</location>
+        <active>true</active>
+        <description>Trigger on unauthorized access breaches</description>
+      </sensor>
+    </sensors>
+  </bad_actor>
+</scenario> Improve the XML by tightening the insider threat scenario's detail. Ensure compliance with advanced security protocols, such as biometrics and AI-driven behavior analysis systems. Include potential vulnerabilities that an insider might exploit, like social engineering or tailgating. Expand the capabilities section to cover advanced technical skills and psychological strategies. Increase the complexity in the bad actor profile with a multi-faceted motivation including financial gain, coercion, and ideological reasons. Also, incorporate redundant physical barriers and advanced encryption of sensitive data. Adjust the sensors to include thermal imaging and acoustic sensors for perimeter detection

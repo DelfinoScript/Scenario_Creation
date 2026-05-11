@@ -1,0 +1,12 @@
+transformers
+sentencepiece
+torch
+accelerate
+transformers
+torch
+dataclasses-json
+tqdm 
+rich
+tensorboard
+stable-baseline3 
+gymnasium

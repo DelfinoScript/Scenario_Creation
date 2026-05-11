@@ -1,0 +1,117 @@
+PROJECT WRITEUP — SCENARIO GENERATION & RL AUGMENTATION
+
+OVERVIEW
+--------
+This project is split into two phases. 
+
+Phase 1 generates realistic
+security scenarios using a large language model. 
+
+FILE: schema.py
+
+
+PURPOSE
+-------
+schema.py is the foundation of the entire project  it defines all
+the core Python dataclasses used to represent a security scenario in
+memory. Every other module imports from this file. The key classes
+are Environment the physical setting, including time of day, weather,
+and named areas, Entity any actor or system such as a person or
+camera, with a type, role, location, and list of capabilities,
+Objective a goal assigned to a side red, blue, or neutral along
+with success conditions, PhysicalWeapon a weapon carried by the bad
+actor, with lethality and concealment flags, Sensor a surveillance
+or detection device with a type, location, and active status,
+BadActor the threat in the scenario, combining motivation, entry
+method, malicious actions, weapons, and sensors, and Scenario the
+top-level container that ties the environment, entities, objectives,
+and bad actor together. All classes use Python's built-in dataclass
+decorator, so there are no external dependencies and the objects are
+lightweight and easy to serialize.
+
+HOW TO RUN
+----------
+schema.py is not run directly. It is imported by generator.py, and run_scenario.py. 
+Ensure it lives at src/schema.py or adjust imports accordingly before running any
+other file in the project.
+
+
+FILE: generator.py
+
+
+PURPOSE
+-------
+generator.py is the Phase 1 engine. Its job is to take a plain
+English user request and produce a fully structured Scenario object
+by prompting the Phi-3-mini language model to emit a valid XML
+document. The prompt is built by build_prompt(), which wraps the
+user's request in a Phi-3 instruction template, embeds the required
+XML schema, and injects a threat-level rule low = no weapons,
+medium = non-lethal weapons, high = lethal weapons along with a
+concrete weapon example so the model produces well-formed output.
+The model is invoked by _run_model(), which tokenizes the prompt,
+runs generation, and decodes only the newly generated tokens to
+avoid echoing the prompt back. If the model truncates its output
+before closing the XML tags, _recover_truncated_xml() reconstructs
+the missing closing tags by walking a regex-based tag stack. A
+secondary patch function fixes a known Phi-3 quirk where the model
+occasionally outputs <n> instead of <name>. generate_raw_xml()
+orchestrates up to three retry attempts, validating well-formedness
+with Python's xml.etree.ElementTree after each attempt. Once clean
+XML is in hand, scenario_from_xml() walks the element tree and maps
+each node into the corresponding dataclass. The public entry point,
+generate_scenario(), either loads a previously saved XML file from
+disk for fast RL reuse or generates a fresh one and saves it,
+depending on whether a cache path is provided and whether
+force_regenerate is set.
+
+HOW TO RUN
+----------
+generator.py is not run directly; call it via run_scenario.py. 
+Make sure the Phi-3-mini model weights are accessible
+(they are downloaded automatically from Hugging Face on first use).
+Install dependencies first:
+
+    pip install -r requirements.txt
+
+Then run Phase 1 via:
+
+    python -m run_scenario
+
+
+FILE: run_scenario.py
+
+
+PURPOSE
+-------
+run_scenario.py is the Phase 1 entry point and the simplest file in
+the project. It calls generate_scenario() with a hardcoded user
+request string and an XML save path, then converts the returned
+Scenario dataclass into a dictionary and prints it as formatted
+JSON. If the XML file at the specified path already exists it is
+loaded directly without calling the model, making it fast to inspect
+a previously generated scenario. If the file does not exist, Phi-3-
+mini generates it, saves it to the scenarios/ folder, and then parses
+it. The threat level is configurable at the top of the file low,
+medium, or high, and force_regenerate can be flipped to True to
+bypass any cached file and force a fresh generation pass. This file
+is also the recommended starting point for verifying that Phase 1 is
+working before moving on to Phase 2.
+
+HOW TO RUN
+----------
+From the project root, with dependencies installed:
+
+    python -m run_scenario
+
+To regenerate a fresh scenario even if a cached XML file exists,
+set force_regenerate=True inside the file before running. To change
+the scenario type, edit the user_request string and threat_level
+variable at the top of the __main__ block. The output is a JSON
+representation of the full Scenario object printed to stdout.
+
+
+Phase 2 uses
+-----------------------------------------------------------------
+reinforcement learning to iteratively enrich those scenarios with
+new entities, complications, objectives, and relationships.
